@@ -3,7 +3,7 @@ import {
   getCurrentPositionAsync,
   requestForegroundPermissionsAsync,
 } from "expo-location";
-import { GpsFixed,MapPin} from "phosphor-react-native";
+import { GpsFixed} from "phosphor-react-native";
 
 
 import {
@@ -18,7 +18,7 @@ import {
   ImageBackground,
 } from "react-native";
 import MapView, { Marker } from "react-native-maps";
-import ForecastCard from "../components/forecastCard";
+import ForecastCard from "../components/forecastCard.jsx";
 
 export default function Home() {
   const [weatherData, setWeatherData] = useState(null);
@@ -138,7 +138,7 @@ export default function Home() {
         setLocation({ latitude: lat, longitude: lon });
       }
       setWeatherData(weather);
-      setForecastData(forecast);
+     setForecastData(forecast);
     } catch (err) {
       setError(err.message);
       Alert.alert("Error", err.message);
@@ -210,7 +210,7 @@ export default function Home() {
             <Text style={[styles.buttonText, loading && styles.disabledButtonText]}>
               {mapSelectMode ? "Tap on Map..." : "Choose on Map"}
             </Text>
-            <MapPin size={24} color={loading ? "#888" : "black"} />
+            
           </TouchableOpacity>
         </View>
 
@@ -317,7 +317,7 @@ export default function Home() {
 
         <ScrollView horizontal={true} style={styles.forecastScroll}>
           <View style={styles.forecastContainer}>
-            {forecastData?.list?.length > 0 && !loading && !error ? (
+           {forecastData?.list?.length > 0 && !loading && !error ? (
               forecastData.list.map((item) => (
                 <ForecastCard key={item.dt} item={item} />
               ))
